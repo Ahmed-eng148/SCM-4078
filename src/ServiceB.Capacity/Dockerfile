@@ -1,5 +1,6 @@
 ﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+COPY Directory.Build.props ./
 COPY src/ServiceB.Capacity/ServiceB.Capacity.csproj src/ServiceB.Capacity/
 RUN dotnet restore src/ServiceB.Capacity/ServiceB.Capacity.csproj
 COPY . .

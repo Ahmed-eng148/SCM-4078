@@ -1,5 +1,6 @@
 ﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+COPY Directory.Build.props ./
 COPY src/ServiceA.Booking/ServiceA.Booking.csproj src/ServiceA.Booking/
 RUN dotnet restore src/ServiceA.Booking/ServiceA.Booking.csproj
 COPY . .
