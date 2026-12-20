@@ -1,0 +1,262 @@
+Started by user Ahmed Reda Ahmed 
+Obtained Jenkinsfile from git https://github.com/Ahmed-eng148/SCM-4078.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/Ahmed-eng148/SCM-4078.git # timeout=10
+Fetching upstream changes from https://github.com/Ahmed-eng148/SCM-4078.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.55.0.windows.3'
+ > git.exe fetch --tags --force --progress -- https://github.com/Ahmed-eng148/SCM-4078.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 310d30394563ef994a82fd24682356c4fedfaf64 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 310d30394563ef994a82fd24682356c4fedfaf64 # timeout=10
+Commit message: "Set explicit KUBECONFIG for Jenkins kubectl steps"
+ > git.exe rev-list --no-walk 310d30394563ef994a82fd24682356c4fedfaf64 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-20T16:27:25.075Z] Selected Git installation does not exist. Using Default
+[2026-12-20T16:27:25.075Z] The recommended git tool is: NONE
+[2026-12-20T16:27:25.075Z] No credentials specified
+[2026-12-20T16:27:25.076Z]  > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\.git # timeout=10
+[2026-12-20T16:27:25.109Z] Fetching changes from the remote Git repository
+[2026-12-20T16:27:25.116Z]  > git.exe config remote.origin.url https://github.com/Ahmed-eng148/SCM-4078.git # timeout=10
+[2026-12-20T16:27:25.153Z] Fetching upstream changes from https://github.com/Ahmed-eng148/SCM-4078.git
+[2026-12-20T16:27:25.153Z]  > git.exe --version # timeout=10
+[2026-12-20T16:27:25.186Z]  > git --version # 'git version 2.55.0.windows.3'
+[2026-12-20T16:27:25.186Z]  > git.exe fetch --tags --force --progress -- https://github.com/Ahmed-eng148/SCM-4078.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-20T16:27:26.210Z]  > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+[2026-12-20T16:27:26.246Z] Checking out Revision 310d30394563ef994a82fd24682356c4fedfaf64 (refs/remotes/origin/main)
+[2026-12-20T16:27:26.246Z]  > git.exe config core.sparsecheckout # timeout=10
+[2026-12-20T16:27:26.281Z]  > git.exe checkout -f 310d30394563ef994a82fd24682356c4fedfaf64 # timeout=10
+[2026-12-20T16:27:26.324Z] Commit message: "Set explicit KUBECONFIG for Jenkins kubectl steps"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restore & Build Services)
+[Pipeline] bat
+[2026-12-20T16:27:26.695Z] 
+[2026-12-20T16:27:26.695Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>dotnet restore src/ServiceB.Capacity/ServiceB.Capacity.csproj 
+[2026-12-20T16:27:27.247Z]   Determining projects to restore...
+[2026-12-20T16:27:27.499Z]   All projects are up-to-date for restore.
+[Pipeline] bat
+[2026-12-20T16:27:27.802Z] 
+[2026-12-20T16:27:27.802Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>dotnet build src/ServiceB.Capacity/ServiceB.Capacity.csproj -c Release --no-restore 
+[2026-12-20T16:27:28.716Z]   ServiceB.Capacity -> C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\src\ServiceB.Capacity\bin\Release\net10.0\ServiceB.Capacity.dll
+[2026-12-20T16:27:28.716Z] 
+[2026-12-20T16:27:28.716Z] Build succeeded.
+[2026-12-20T16:27:28.716Z]     0 Warning(s)
+[2026-12-20T16:27:28.716Z]     0 Error(s)
+[2026-12-20T16:27:28.716Z] 
+[2026-12-20T16:27:28.716Z] Time Elapsed 00:00:00.72
+[Pipeline] bat
+[2026-12-20T16:27:29.012Z] 
+[2026-12-20T16:27:29.013Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>dotnet restore src/ServiceA.Booking/ServiceA.Booking.csproj 
+[2026-12-20T16:27:29.565Z]   Determining projects to restore...
+[2026-12-20T16:27:29.817Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\src\ServiceA.Booking\ServiceA.Booking.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+[2026-12-20T16:27:29.817Z]   All projects are up-to-date for restore.
+[Pipeline] bat
+[2026-12-20T16:27:30.111Z] 
+[2026-12-20T16:27:30.111Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>dotnet build src/ServiceA.Booking/ServiceA.Booking.csproj -c Release --no-restore 
+[2026-12-20T16:27:30.664Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\src\ServiceA.Booking\ServiceA.Booking.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+[2026-12-20T16:27:30.917Z]   ServiceA.Booking -> C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\src\ServiceA.Booking\bin\Release\net10.0\ServiceA.Booking.dll
+[2026-12-20T16:27:30.917Z] 
+[2026-12-20T16:27:30.917Z] Build succeeded.
+[2026-12-20T16:27:30.917Z] 
+[2026-12-20T16:27:30.917Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline\src\ServiceA.Booking\ServiceA.Booking.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+[2026-12-20T16:27:30.917Z]     1 Warning(s)
+[2026-12-20T16:27:30.917Z]     0 Error(s)
+[2026-12-20T16:27:30.917Z] 
+[2026-12-20T16:27:30.917Z] Time Elapsed 00:00:00.66
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Docker Images)
+[Pipeline] bat
+[2026-12-20T16:27:31.302Z] 
+[2026-12-20T16:27:31.302Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>docker build -t scm-4078/serviceb-capacity:10 -f src/ServiceB.Capacity/Dockerfile . 
+[2026-12-20T16:27:31.855Z] #0 building with "default" instance using docker driver
+[2026-12-20T16:27:31.855Z] 
+[2026-12-20T16:27:31.855Z] #1 [internal] load build definition from Dockerfile
+[2026-12-20T16:27:31.855Z] #1 transferring dockerfile: 572B 0.0s done
+[2026-12-20T16:27:31.855Z] #1 DONE 0.0s
+[2026-12-20T16:27:31.855Z] 
+[2026-12-20T16:27:31.855Z] #2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+[2026-12-20T16:27:32.107Z] #2 DONE 0.5s
+[2026-12-20T16:27:32.107Z] 
+[2026-12-20T16:27:32.107Z] #3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+[2026-12-20T16:27:32.359Z] #3 DONE 0.5s
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #4 [internal] load .dockerignore
+[2026-12-20T16:27:32.359Z] #4 transferring context: 2B done
+[2026-12-20T16:27:32.359Z] #4 DONE 0.0s
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #5 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+[2026-12-20T16:27:32.359Z] #5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+[2026-12-20T16:27:32.359Z] #5 DONE 0.0s
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+[2026-12-20T16:27:32.359Z] #6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+[2026-12-20T16:27:32.359Z] #6 DONE 0.0s
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #7 [internal] load build context
+[2026-12-20T16:27:32.359Z] #7 transferring context: 31.12kB 0.0s done
+[2026-12-20T16:27:32.359Z] #7 DONE 0.0s
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #8 [build 3/7] COPY Directory.Build.props ./
+[2026-12-20T16:27:32.359Z] #8 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #9 [build 5/7] RUN dotnet restore src/ServiceB.Capacity/ServiceB.Capacity.csproj
+[2026-12-20T16:27:32.359Z] #9 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #10 [build 6/7] COPY . .
+[2026-12-20T16:27:32.359Z] #10 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #11 [build 2/7] WORKDIR /src
+[2026-12-20T16:27:32.359Z] #11 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #12 [stage-1 2/3] WORKDIR /app
+[2026-12-20T16:27:32.359Z] #12 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #13 [build 4/7] COPY src/ServiceB.Capacity/ServiceB.Capacity.csproj src/ServiceB.Capacity/
+[2026-12-20T16:27:32.359Z] #13 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #14 [build 7/7] RUN dotnet publish src/ServiceB.Capacity/ServiceB.Capacity.csproj -c Release -o /app/publish
+[2026-12-20T16:27:32.359Z] #14 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #15 [stage-1 3/3] COPY --from=build /app/publish .
+[2026-12-20T16:27:32.359Z] #15 CACHED
+[2026-12-20T16:27:32.359Z] 
+[2026-12-20T16:27:32.359Z] #16 exporting to image
+[2026-12-20T16:27:32.359Z] #16 exporting layers done
+[2026-12-20T16:27:32.359Z] #16 exporting manifest sha256:8f4d0f21c9ef887e66c56f18844b615b04568754d9ea336ba5db78672f320e71 done
+[2026-12-20T16:27:32.359Z] #16 exporting config sha256:784f4fed8b63920630ee85ef611bc3993ffa461d6c84c54c9a0e4babef6f7a7e done
+[2026-12-20T16:27:32.359Z] #16 exporting attestation manifest sha256:fa12fb21c869a5b79849ae6b2adf2b0e0317f87cdb00591dffe2a48ca54f8ef0 done
+[2026-12-20T16:27:32.359Z] #16 exporting manifest list sha256:54cfb1e787a277ee63aed4aa1b43a7ab8541ddb495a49e1ba0adf989969e046f done
+[2026-12-20T16:27:32.359Z] #16 naming to docker.io/scm-4078/serviceb-capacity:10
+[2026-12-20T16:27:32.359Z] #16 naming to docker.io/scm-4078/serviceb-capacity:10 done
+[2026-12-20T16:27:32.359Z] #16 unpacking to docker.io/scm-4078/serviceb-capacity:10 done
+[2026-12-20T16:27:32.359Z] #16 DONE 0.1s
+[Pipeline] bat
+[2026-12-20T16:27:32.655Z] 
+[2026-12-20T16:27:32.655Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>docker build -t scm-4078/servicea-booking:10 -f src/ServiceA.Booking/Dockerfile . 
+[2026-12-20T16:27:32.906Z] #0 building with "default" instance using docker driver
+[2026-12-20T16:27:32.906Z] 
+[2026-12-20T16:27:32.906Z] #1 [internal] load build definition from Dockerfile
+[2026-12-20T16:27:32.906Z] #1 transferring dockerfile: 564B done
+[2026-12-20T16:27:32.906Z] #1 DONE 0.0s
+[2026-12-20T16:27:32.906Z] 
+[2026-12-20T16:27:32.906Z] #2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+[2026-12-20T16:27:32.906Z] #2 DONE 0.1s
+[2026-12-20T16:27:32.906Z] 
+[2026-12-20T16:27:32.906Z] #3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+[2026-12-20T16:27:33.157Z] #3 DONE 0.1s
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #4 [internal] load .dockerignore
+[2026-12-20T16:27:33.157Z] #4 transferring context: 2B done
+[2026-12-20T16:27:33.157Z] #4 DONE 0.0s
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #5 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+[2026-12-20T16:27:33.157Z] #5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+[2026-12-20T16:27:33.157Z] #5 DONE 0.0s
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+[2026-12-20T16:27:33.157Z] #6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+[2026-12-20T16:27:33.157Z] #6 DONE 0.0s
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #7 [internal] load build context
+[2026-12-20T16:27:33.157Z] #7 transferring context: 25.14kB 0.0s done
+[2026-12-20T16:27:33.157Z] #7 DONE 0.0s
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #8 [build 7/7] RUN dotnet publish src/ServiceA.Booking/ServiceA.Booking.csproj -c Release -o /app/publish
+[2026-12-20T16:27:33.157Z] #8 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #9 [build 6/7] COPY . .
+[2026-12-20T16:27:33.157Z] #9 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #10 [build 3/7] COPY Directory.Build.props ./
+[2026-12-20T16:27:33.157Z] #10 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #11 [build 2/7] WORKDIR /src
+[2026-12-20T16:27:33.157Z] #11 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #12 [build 4/7] COPY src/ServiceA.Booking/ServiceA.Booking.csproj src/ServiceA.Booking/
+[2026-12-20T16:27:33.157Z] #12 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #13 [build 5/7] RUN dotnet restore src/ServiceA.Booking/ServiceA.Booking.csproj
+[2026-12-20T16:27:33.157Z] #13 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #14 [stage-1 2/3] WORKDIR /app
+[2026-12-20T16:27:33.157Z] #14 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #15 [stage-1 3/3] COPY --from=build /app/publish .
+[2026-12-20T16:27:33.157Z] #15 CACHED
+[2026-12-20T16:27:33.157Z] 
+[2026-12-20T16:27:33.157Z] #16 exporting to image
+[2026-12-20T16:27:33.157Z] #16 exporting layers done
+[2026-12-20T16:27:33.157Z] #16 exporting manifest sha256:abb10536d3db58596600f26044fca00f7816fe20b7ff75177cc606b22d3e7c9e done
+[2026-12-20T16:27:33.157Z] #16 exporting config sha256:ee6433394c29b23d56c5c5b509ea8b8277ba245616e5d1d8a966d91c429e8cbf done
+[2026-12-20T16:27:33.157Z] #16 exporting attestation manifest sha256:42118507900ce817ccf6ecc77912264fcf5672d431f8d8db416610587edea1ed done
+[2026-12-20T16:27:33.157Z] #16 exporting manifest list sha256:95a719ae5ce303885f5a8fb2466c4399e24a819d78edff28429b078e513a5ea2 done
+[2026-12-20T16:27:33.157Z] #16 naming to docker.io/scm-4078/servicea-booking:10
+[2026-12-20T16:27:33.157Z] #16 naming to docker.io/scm-4078/servicea-booking:10 done
+[2026-12-20T16:27:33.157Z] #16 unpacking to docker.io/scm-4078/servicea-booking:10 done
+[2026-12-20T16:27:33.157Z] #16 DONE 0.1s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to Kubernetes)
+[Pipeline] bat
+[2026-12-20T16:27:33.536Z] 
+[2026-12-20T16:27:33.536Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>kubectl --kubeconfig="C:\ProgramData\Jenkins\.kube\config" apply -f k8s/scm-4078.yaml 
+[2026-12-20T16:27:33.537Z] namespace/scm-4078 unchanged
+[2026-12-20T16:27:33.789Z] secret/scm-4078-secrets configured
+[2026-12-20T16:27:33.789Z] deployment.apps/serviceb-capacity unchanged
+[2026-12-20T16:27:33.789Z] service/serviceb-capacity unchanged
+[2026-12-20T16:27:33.789Z] deployment.apps/servicea-booking unchanged
+[2026-12-20T16:27:33.789Z] service/servicea-booking unchanged
+[Pipeline] bat
+[2026-12-20T16:27:34.086Z] 
+[2026-12-20T16:27:34.086Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>kubectl --kubeconfig="C:\ProgramData\Jenkins\.kube\config" -n scm-4078 rollout status deployment/serviceb-capacity --timeout=120s 
+[2026-12-20T16:27:34.086Z] deployment "serviceb-capacity" successfully rolled out
+[Pipeline] bat
+[2026-12-20T16:27:34.391Z] 
+[2026-12-20T16:27:34.391Z] C:\ProgramData\Jenkins\.jenkins\workspace\SCM-4078-Pipeline>kubectl --kubeconfig="C:\ProgramData\Jenkins\.kube\config" -n scm-4078 rollout status deployment/servicea-booking --timeout=120s 
+[2026-12-20T16:27:34.391Z] deployment "servicea-booking" successfully rolled out
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+[2026-12-20T16:27:34.512Z] Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
