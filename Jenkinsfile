@@ -6,8 +6,9 @@ pipeline {
     }
 
     environment {
-        IMAGE_TAG = "${env.BUILD_NUMBER ?: 'v1'}"
-        K8S_NS    = "scm-4078"
+        IMAGE_TAG  = "${env.BUILD_NUMBER ?: 'v1'}"
+        K8S_NS     = "scm-4078"
+        KUBECONFIG = 'C:\\ProgramData\\Jenkins\\.kube\\config'
     }
 
     stages {
@@ -35,9 +36,9 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                bat 'kubectl apply -f k8s/scm-4078.yaml'
-                bat "kubectl -n ${K8S_NS} rollout status deployment/serviceb-capacity --timeout=120s"
-                bat "kubectl -n ${K8S_NS} rollout status deployment/servicea-booking --timeout=120s"
+                bat 'kubectl --kubeconfig="%KUBECONFIG%" apply -f k8s/scm-4078.yaml'
+                bat "kubectl --kubeconfig=\"%KUBECONFIG%\" -n ${K8S_NS} rollout status deployment/serviceb-capacity --timeout=120s"
+                bat "kubectl --kubeconfig=\"%KUBECONFIG%\" -n ${K8S_NS} rollout status deployment/servicea-booking --timeout=120s"
             }
         }
     }
