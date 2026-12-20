@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:tns="http://scm-4078.local/capacity/soap"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://scm-4078.local/capacity/soap"
+             name="CapacitySoapService">
+  <types>
+    <xsd:schema targetNamespace="http://scm-4078.local/capacity/soap">
+      <xsd:element name="GetAvailabilityRequest">
+        <xsd:complexType><xsd:sequence><xsd:element name="resourceId" type="xsd:string"/></xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAvailabilityResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="resourceId" type="xsd:string"/>
+          <xsd:element name="total" type="xsd:int"/>
+          <xsd:element name="remaining" type="xsd:int"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <portType name="CapacitySoapPortType">
+    <operation name="GetAvailability"/>
+  </portType>
+  <binding name="CapacitySoap11Binding" type="tns:CapacitySoapPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetAvailability">
+      <soap:operation soapAction="http://scm-4078.local/capacity/soap/GetAvailability"/>
+    </operation>
+  </binding>
+  <service name="CapacitySoapService">
+    <port name="CapacitySoap11Port" binding="tns:CapacitySoap11Binding">
+      <soap:address location="http://localhost:5001/soap/capacity"/>
+    </port>
+  </service>
+</definitions>

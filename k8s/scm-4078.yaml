@@ -1,0 +1,79 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serviceb-capacity
+  labels:
+    app: serviceb-capacity
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: serviceb-capacity
+  template:
+    metadata:
+      labels:
+        app: serviceb-capacity
+    spec:
+      containers:
+        - name: capacity
+          image: scm-4078/serviceb-capacity:latest
+          ports:
+            - containerPort: 5002
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:5002"
+            - name: Listen__Any
+              value: "false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: serviceb-capacity
+spec:
+  selector:
+    app: serviceb-capacity
+  ports:
+    - port: 5002
+      targetPort: 5002
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: servicea-booking
+  labels:
+    app: servicea-booking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: servicea-booking
+  template:
+    metadata:
+      labels:
+        app: servicea-booking
+    spec:
+      containers:
+        - name: booking
+          image: scm-4078/servicea-booking:latest
+          ports:
+            - containerPort: 5001
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: ASPNETCORE_URLS
+              value: "http://+:5001"
+            - name: CapacityService__Address
+              value: "http://serviceb-capacity:5002"
+            - name: Jwt__Key
+              value: "replace-with-at-least-32-bytes-secret-key-123456"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: servicea-booking
+spec:
+  selector:
+    app: servicea-booking
+  ports:
+    - port: 5001
+      targetPort: 5001

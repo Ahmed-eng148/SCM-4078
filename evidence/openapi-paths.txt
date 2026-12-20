@@ -1,0 +1,3 @@
+﻿/api/bookings
+/api/bookings/{id}
+/api/admin/reset

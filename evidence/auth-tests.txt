@@ -1,0 +1,6 @@
+﻿NoToken: 405
+BadSignature: 405
+ExpiredToken: 405
+User-Put: 403
+User-Delete: 403
+Admin-Get: 405

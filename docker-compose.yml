@@ -1,0 +1,24 @@
+﻿services:
+  capacity-service:
+    build:
+      context: .
+      dockerfile: src/ServiceB.Capacity/Dockerfile
+    ports:
+      - "5002:5002"
+    environment:
+      - Listen__Any=false
+      - ASPNETCORE_URLS=http://+:5002
+
+  booking-service:
+    build:
+      context: .
+      dockerfile: src/ServiceA.Booking/Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5001
+      - CapacityService__Address=http://capacity-service:5002
+      - Jwt__Key=replace-with-at-least-32-bytes-secret-key-123456
+    depends_on:
+      - capacity-service

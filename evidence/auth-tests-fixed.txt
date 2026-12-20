@@ -1,0 +1,6 @@
+﻿NoToken-GetById: 401
+BadSig-GetById: 401
+Expired-GetById: 401
+User-GetById: 404
+Admin-GetById: 404
+User-Reset-403: 403

@@ -1,0 +1,16 @@
+{
+  "Assignment": {
+    "Number": 4078,
+    "Project": "Events: Booking / Ticket capacity",
+    "InitialCapacity": 4098,
+    "BusinessRuleLimit": 3,
+    "BusinessRule": "Reserve no more than 3 seats per booking.",
+    "Resources": [
+      { "Id": "4078-R1", "Capacity": 4098 },
+      { "Id": "4078-R2", "Capacity": 4103 },
+      { "Id": "4078-R3", "Capacity": 4108 }
+    ],
+    "Namespace": "scm-4078",
+    "ImageNames": { "ServiceA": "scm-4078-booking", "ServiceB": "scm-4078-capacity" }
+  }
+}
