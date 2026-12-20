@@ -1,7 +1,22 @@
-﻿apiVersion: apps/v1
+﻿apiVersion: v1
+kind: Namespace
+metadata:
+  name: scm-4078
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: scm-4078-secrets
+  namespace: scm-4078
+type: Opaque
+stringData:
+  Jwt__Key: "replace-with-at-least-32-bytes-secret-key-123456"
+---
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: serviceb-capacity
+  namespace: scm-4078
   labels:
     app: serviceb-capacity
 spec:
@@ -16,7 +31,8 @@ spec:
     spec:
       containers:
         - name: capacity
-          image: scm-4078/serviceb-capacity:latest
+          image: scm-4078/serviceb-capacity:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5002
           env:
@@ -29,6 +45,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: serviceb-capacity
+  namespace: scm-4078
 spec:
   selector:
     app: serviceb-capacity
@@ -40,6 +57,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: servicea-booking
+  namespace: scm-4078
   labels:
     app: servicea-booking
 spec:
@@ -54,7 +72,8 @@ spec:
     spec:
       containers:
         - name: booking
-          image: scm-4078/servicea-booking:latest
+          image: scm-4078/servicea-booking:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5001
           env:
@@ -65,12 +84,16 @@ spec:
             - name: CapacityService__Address
               value: "http://serviceb-capacity:5002"
             - name: Jwt__Key
-              value: "replace-with-at-least-32-bytes-secret-key-123456"
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4078-secrets
+                  key: Jwt__Key
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: servicea-booking
+  namespace: scm-4078
 spec:
   selector:
     app: servicea-booking

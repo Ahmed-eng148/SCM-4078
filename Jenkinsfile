@@ -5,6 +5,11 @@
         timestamps()
     }
 
+    environment {
+        IMAGE_TAG = "${env.BUILD_NUMBER ?: 'v1'}"
+        K8S_NS    = "scm-4078"
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -12,18 +17,34 @@
             }
         }
 
-        stage('Restore & Build Capacity') {
+        stage('Restore & Build Services') {
             steps {
-                sh 'dotnet restore src/ServiceB.Capacity/ServiceB.Capacity.csproj'
-                sh 'dotnet build src/ServiceB.Capacity/ServiceB.Capacity.csproj -c Release --no-restore'
+                bat 'dotnet restore src/ServiceB.Capacity/ServiceB.Capacity.csproj'
+                bat 'dotnet build src/ServiceB.Capacity/ServiceB.Capacity.csproj -c Release --no-restore'
+                bat 'dotnet restore src/ServiceA.Booking/ServiceA.Booking.csproj'
+                bat 'dotnet build src/ServiceA.Booking/ServiceA.Booking.csproj -c Release --no-restore'
             }
         }
 
-        stage('Restore & Build Booking') {
+        stage('Build Docker Images') {
             steps {
-                sh 'dotnet restore src/ServiceA.Booking/ServiceA.Booking.csproj'
-                sh 'dotnet build src/ServiceA.Booking/ServiceA.Booking.csproj -c Release --no-restore'
+                bat "docker build -t scm-4078/serviceb-capacity:${IMAGE_TAG} -f src/ServiceB.Capacity/Dockerfile ."
+                bat "docker build -t scm-4078/servicea-booking:${IMAGE_TAG} -f src/ServiceA.Booking/Dockerfile ."
             }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                bat 'kubectl apply -f k8s/scm-4078.yaml'
+                bat "kubectl -n ${K8S_NS} rollout status deployment/serviceb-capacity --timeout=120s"
+                bat "kubectl -n ${K8S_NS} rollout status deployment/servicea-booking --timeout=120s"
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'evidence/**/*', allowEmptyArchive: true
         }
     }
 }
